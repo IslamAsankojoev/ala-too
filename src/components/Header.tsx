@@ -73,8 +73,8 @@ export default function Header() {
               <span className="font-display text-[27px] font-normal tracking-[.08em] text-cream">ALA-TOO</span>
               <span className="mt-[5px] pl-[.62em] font-sans text-[9px] tracking-[.62em] text-gold">REALTY</span>
             </span>
-            <span className="h-[30px] w-px bg-cream/18" />
-            <span className="w-[92px] text-[11px] leading-[1.35] text-muted">Агентство недвижимости</span>
+            <span className="hidden h-[30px] w-px bg-cream/18 sm:block" />
+            <span className="hidden w-[92px] text-[11px] leading-[1.35] text-muted sm:block">Агентство недвижимости</span>
           </Link>
 
           {!mobile && (
