@@ -28,10 +28,10 @@ export default function HomePage() {
             Фото команды агентства · TEAM_PHOTO
           </span>
           <Parallax
-            src="/images/team/team.webp"
+            src="/images/video/team-group.jpg"
             alt="Команда Ala-Too Realty"
             className="absolute inset-0 h-full w-full object-cover"
-            style={{ objectPosition: "center 25%" }}
+            style={{ objectPosition: "center 40%" }}
           />
         </div>
         <div

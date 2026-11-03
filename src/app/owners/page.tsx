@@ -17,8 +17,8 @@ export default function OwnersPage() {
           Передача ключей · OWNER_SELL
         </span>
         <Parallax
-          src="/images/illustrations/lead-sale.png"
-          alt=""
+          src="/images/video/handshake.jpg"
+          alt="Сделка с клиентом"
           className="absolute right-0 top-0 h-full object-cover object-center"
           style={{ width: "min(70%,1100px)" }}
           factor={0.25}
@@ -114,8 +114,8 @@ export default function OwnersPage() {
                 Подпись договора · OWNER_RENT
               </span>
               <FallbackImage
-                src="/images/illustrations/lead-rent-signing.webp"
-                alt=""
+                src="/images/video/consult-sofa.jpg"
+                alt="Консультация с собственником"
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </div>

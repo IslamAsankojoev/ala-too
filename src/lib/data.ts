@@ -176,14 +176,14 @@ export const HOME_OWNERS = [
     t: "Продать недвижимость",
     d: "Оценим, подготовим документы и найдём покупателя. В среднем — за 45 дней.",
     b: "Оставить заявку",
-    img: "/images/illustrations/lead-sale.png",
+    img: "/images/video/handshake.jpg",
   },
   {
     e: "Аренда",
     t: "Сдать недвижимость",
     d: "Проверим арендатора, составим договор и возьмём на себя показы.",
     b: "Оставить заявку",
-    img: "/images/illustrations/lead-rent-signing.webp",
+    img: "/images/video/consult-sofa.jpg",
   },
 ];
 
@@ -394,10 +394,10 @@ export const REVIEWS = [
 ];
 
 export const OFFICE_SLIDES = [
-  { src: "/images/office/1.png", ph: "Офис · зона ожидания · OFFICE_1" },
-  { src: "/images/office/2.png", ph: "Офис · переговорная · OFFICE_2" },
-  { src: "/images/office/3.png", ph: "Офис · кофе-зона · OFFICE_3" },
-  { src: "/images/office/4.png", ph: "Офис · лаунж · OFFICE_4" },
+  { src: "/images/video/reception-logo.jpg", ph: "Офис · ресепшн · OFFICE_1" },
+  { src: "/images/video/meeting-plants.jpg", ph: "Офис · переговорная · OFFICE_2" },
+  { src: "/images/video/lounge-meeting.jpg", ph: "Офис · лаунж · OFFICE_3" },
+  { src: "/images/video/presentation-room.jpg", ph: "Офис · презентационный зал · OFFICE_4" },
 ];
 
 export const NAV_LINKS = [

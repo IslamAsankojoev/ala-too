@@ -22,7 +22,7 @@ export default function AboutPage() {
           Фото команды · TEAM_PHOTO
         </span>
         <Parallax
-          src="/images/team/team.webp"
+          src="/images/video/team-model.jpg"
           alt="Команда Ala-Too Realty"
           className="absolute inset-0 h-full w-full object-cover"
           style={{ objectPosition: "center 25%" }}
