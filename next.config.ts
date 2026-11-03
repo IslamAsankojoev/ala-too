@@ -1,9 +1,13 @@
 import type { NextConfig } from "next";
 
+const isStatic = process.env.BUILD_TARGET === "static";
+
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  output: isStatic ? "export" : "standalone",
+  trailingSlash: isStatic,
+  images: {
+    unoptimized: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

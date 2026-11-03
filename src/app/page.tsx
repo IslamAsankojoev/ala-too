@@ -1,69 +1,307 @@
-import Image from "next/image";
+import Link from "next/link";
+import type { Metadata } from "next";
+import Parallax from "@/components/Parallax";
+import Reveal from "@/components/Reveal";
+import RevealLink from "@/components/RevealLink";
+import MapBlock from "@/components/MapBlock";
+import OfficeCarousel from "@/components/OfficeCarousel";
+import ReviewsCarousel from "@/components/ReviewsCarousel";
+import LeadForm from "@/components/forms/LeadForm";
+import HomeSearchBar from "@/components/home/HomeSearchBar";
+import BentoGrid from "@/components/home/BentoGrid";
+import { CATEGORIES, HOME_OWNERS, PHONE, PHONE_HREF, STATS, WHATSAPP, WHY } from "@/lib/data";
+import FallbackImage from "@/components/FallbackImage";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: "Ala-Too Realty — агентство недвижимости в Бишкеке",
+};
+
+const WAVE_D =
+  "M0 150 L90 122 L150 132 L230 84 L280 104 L360 46 L410 76 L470 58 L520 88 L600 24 L660 64 L720 44 L790 92 L850 56 L910 74 L980 30 L1050 78 L1110 60 L1180 102 L1250 86 L1320 118 L1440 108";
+
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      <section className="relative min-h-[max(700px,100vh)] overflow-hidden bg-ink">
+        <div className="absolute inset-0 bg-panel">
+          <span className="absolute inset-0 flex items-center justify-center font-mono text-xs tracking-[.08em] text-muted-3 uppercase">
+            Фото команды агентства · TEAM_PHOTO
+          </span>
+          <Parallax
+            src="/images/team/team.webp"
+            alt="Команда Ala-Too Realty"
+            className="absolute inset-0 h-full w-full object-cover"
+            style={{ objectPosition: "center 25%" }}
+          />
+        </div>
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(180deg,rgba(0,10,13,.88) 0%,rgba(0,10,13,.25) 30%,rgba(0,10,13,.2) 55%,#000A0D 97%)",
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+        <div
+          className="absolute inset-0"
+          style={{
+            background:
+              "linear-gradient(90deg,rgba(0,10,13,.9) 0%,rgba(0,10,13,0) 26%,rgba(0,10,13,0) 74%,rgba(0,10,13,.9) 100%)",
+          }}
+        />
+        <svg
+          viewBox="0 0 1440 160"
+          preserveAspectRatio="none"
+          className="pointer-events-none absolute right-0 left-0 bottom-[90px] h-[130px] w-full"
+        >
+          <path d={WAVE_D} fill="none" stroke="#BF9E77" strokeWidth={1} strokeOpacity={0.5} />
+        </svg>
+
+        <div className="relative mx-auto flex min-h-[max(700px,100vh)] max-w-[1320px] flex-col justify-between gap-12 px-6 pt-[clamp(120px,17vh,180px)] pb-16">
+          <h1 className="m-0 flex flex-col gap-2.5 font-display font-light leading-[.92] tracking-[.03em] text-cream uppercase">
+            <span className="flex flex-wrap items-start gap-5 text-[clamp(58px,11vw,172px)]">
+              Эксперты
+              <span className="mt-[.6em] font-script text-[clamp(20px,2.2vw,32px)] tracking-normal text-gold normal-case">
+                с 2018 года
+              </span>
+            </span>
+            <span className="text-[clamp(28px,4.9vw,78px)]" style={{ paddingLeft: "clamp(0px,16vw,260px)" }}>
+              в недвижимости Бишкека
+            </span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+
+          <div className="flex flex-wrap items-end justify-between gap-10">
+            <div className="relative h-[156px] w-[156px] flex-shrink-0">
+              <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full animate-spin-slow">
+                <defs>
+                  <path id="badgeCircle" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" />
+                </defs>
+                <text style={{ fontFamily: "var(--font-sans)", fontSize: 14.5, letterSpacing: 4, fill: "#F0EAE3" }}>
+                  <textPath href="#badgeCircle" textLength={498} lengthAdjust="spacing">
+                    8 ЛЕТ НА РЫНКЕ БИШКЕКА · 8 ЛЕТ НА РЫНКЕ БИШКЕКА ·
+                  </textPath>
+                </text>
+              </svg>
+              <div className="absolute inset-[38px] flex items-center justify-center rounded-full border border-gold bg-ink/60">
+                <svg width={36} height={36} viewBox="0 0 24 24" fill="none" stroke="#BF9E77" strokeWidth={1.2} strokeLinecap="round">
+                  <circle cx={8} cy={8} r={4.5} />
+                  <circle cx={8} cy={8} r={1.5} />
+                  <path d="M11.2 11.2L20.5 20.5M16.6 16.6l2.2-2.2M18.8 18.8l1.8-1.8" />
+                </svg>
+              </div>
+            </div>
+
+            <div className="flex max-w-[470px] flex-col gap-7">
+              <p className="m-0 text-[clamp(16px,1.3vw,18px)] leading-[1.65] text-cream">
+                Помогаем купить, продать и сдать квартиры, дома и коммерческую недвижимость в Бишкеке и Чуйской
+                области. Полное юридическое сопровождение сделки
+              </p>
+              <div className="flex flex-wrap gap-3">
+                <Link
+                  href="/catalog"
+                  className="flex h-12 items-center rounded bg-gold px-[26px] text-[12px] font-medium tracking-[.14em] text-ink uppercase no-underline transition-colors hover:bg-gold-light"
+                >
+                  Подобрать объект
+                </Link>
+                <Link
+                  href="/owners"
+                  className="flex h-12 items-center rounded border border-cream/50 px-[26px] text-[12px] tracking-[.14em] text-cream uppercase no-underline transition-colors hover:bg-cream hover:text-ink"
+                >
+                  Продать через нас
+                </Link>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <HomeSearchBar />
+
+      <section className="pt-[clamp(88px,11vw,150px)]">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <Reveal as="h2" className="m-0 mb-18 font-display text-[clamp(36px,5vw,60px)] font-light leading-[1.05] tracking-[.03em] text-cream uppercase">
+            Подобрать
+            <br />
+            недвижимость
+          </Reveal>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-x-7 gap-y-14">
+            {CATEGORIES.map((c) => (
+              <div key={c.h} className="flex flex-col gap-5">
+                <div className="flex items-baseline justify-between border-b border-cream/10 pb-3.5">
+                  <span className="font-display text-[30px] tracking-[.03em] text-cream uppercase">{c.h}</span>
+                  <Link href="/catalog" className="text-[12px] tracking-[.14em] text-gold uppercase">
+                    Все →
+                  </Link>
+                </div>
+                <div className="flex flex-col gap-[46px] pt-7">
+                  {c.items.map((t) => (
+                    <RevealLink
+                      key={t.t}
+                      href="/catalog"
+                      className="group relative flex h-[136px] flex-col justify-between overflow-hidden rounded-lg border border-cream/6 bg-panel px-6 py-[22px] no-underline transition-colors hover:bg-panel-3"
+                    >
+                      <span className="relative z-[1] max-w-[52%] text-[17px] leading-[1.3] text-cream">{t.t}</span>
+                      <span className="relative z-[1] text-xs text-muted">{t.n}</span>
+                      <FallbackImage
+                        src={t.img}
+                        alt=""
+                        className="pointer-events-none absolute right-[-6px] bottom-0 max-w-[58%] object-contain object-right-bottom"
+                        style={{ height: "150%", transform: t.flip ? "scaleX(-1)" : "none", opacity: t.flip ? 0.7 : 1 }}
+                      />
+                    </RevealLink>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="pt-[clamp(88px,11vw,150px)]">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-5">
+            <h2 className="m-0 font-display text-[clamp(36px,5vw,60px)] font-light leading-[1.05] tracking-[.03em] text-cream uppercase">
+              Собственникам
+            </h2>
+            <Link href="/owners" className="border-b border-gold/50 pb-[3px] text-[12px] tracking-[.14em] text-gold uppercase">
+              Все услуги
+            </Link>
+          </Reveal>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,480px),1fr))] gap-6">
+            {HOME_OWNERS.map((o) => (
+              <RevealLink
+                key={o.t}
+                href="/owners"
+                className="relative flex min-h-[440px] flex-col justify-between overflow-hidden rounded-lg bg-panel p-10 no-underline"
+              >
+                <FallbackImage
+                  src={o.img}
+                  alt=""
+                  className="absolute right-0 bottom-0 h-full w-[68%] object-cover object-center"
+                  style={{
+                    WebkitMaskImage: "linear-gradient(90deg,transparent 0%,#000 45%)",
+                    maskImage: "linear-gradient(90deg,transparent 0%,#000 45%)",
+                  }}
+                />
+                <div className="relative flex max-w-[300px] flex-col gap-3.5">
+                  <span className="text-[11px] tracking-[.2em] text-muted uppercase">{o.e}</span>
+                  <span className="font-display text-[clamp(30px,3vw,40px)] leading-[1.08] tracking-[.03em] text-gold uppercase">
+                    {o.t}
+                  </span>
+                  <span className="text-[15px] leading-[1.6] text-cream">{o.d}</span>
+                </div>
+                <span className="relative flex h-11 w-fit items-center self-start rounded bg-cream px-[22px] text-[12px] font-medium tracking-[.14em] text-ink uppercase">
+                  {o.b}
+                </span>
+              </RevealLink>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pt-[clamp(88px,11vw,150px)]">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <div className="mb-14 flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+            <div className="flex flex-col gap-4.5">
+              <h2 className="m-0 font-display text-[clamp(36px,5vw,60px)] font-light leading-[1.05] tracking-[.03em] text-cream uppercase">
+                Лучшие предложения
+              </h2>
+              <p className="m-0 text-base text-muted">
+                Подборка недели: новые объекты, старты продаж и квартиры в аренду
+              </p>
+            </div>
+          </div>
+          <BentoGrid />
+        </div>
+      </section>
+
+      <section className="pt-[clamp(88px,11vw,150px)]">
+        <div className="mx-auto max-w-[1200px] px-6">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,220px),1fr))] border-t border-b border-cream/10">
+            {STATS.map((s) => (
+              <Reveal key={s.l} className="flex flex-col gap-2.5 px-2 py-11">
+                <span className="font-display text-[clamp(60px,6.4vw,92px)] font-light leading-none text-gold">{s.n}</span>
+                <span className="text-xs tracking-[.18em] text-cream uppercase">{s.l}</span>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="pt-[clamp(88px,11vw,150px)]">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] gap-x-20 gap-y-14 px-6">
+          <Reveal className="flex flex-col gap-6">
+            <h2 className="m-0 font-display text-[clamp(36px,5vw,60px)] font-light leading-[1.05] tracking-[.03em] text-cream uppercase">
+              Почему
+              <br />
+              выбирают нас
+            </h2>
+            <span className="font-script text-[30px] text-gold">спокойная сделка</span>
+          </Reveal>
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-10 gap-y-12">
+            {WHY.map((w) => (
+              <Reveal key={w.n} className="flex flex-col gap-3.5 border-t border-gold/40 pt-5.5">
+                <span className="font-display text-[22px] text-gold">{w.n}</span>
+                <span className="text-[19px] leading-[1.35] text-cream">{w.t}</span>
+                <span className="text-sm leading-[1.6] text-muted">{w.d}</span>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <ReviewsCarousel />
+      <OfficeCarousel />
+
+      <section>
+        <div className="mx-auto max-w-[1200px] px-6">
+          <Reveal className="relative overflow-hidden rounded-lg bg-panel p-8 md:p-16">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] items-center gap-x-16 gap-y-10">
+              <div className="flex flex-col gap-4.5">
+                <h2 className="m-0 font-display text-[clamp(32px,3.8vw,48px)] font-light leading-[1.08] tracking-[.03em] text-cream uppercase">
+                  Подберём недвижимость под ваш запрос
+                </h2>
+                <p className="m-0 text-[15px] leading-[1.6] text-muted">
+                  Эксперт перезвонит в течение 15 минут в рабочее время
+                </p>
+              </div>
+              <LeadForm />
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="py-[clamp(88px,11vw,150px)]">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-stretch gap-10 px-6">
+          <Reveal className="col-span-1 min-h-[460px] md:col-span-2">
+            <MapBlock className="h-full" />
+          </Reveal>
+          <Reveal className="flex flex-col justify-center gap-6.5">
+            <h2 className="m-0 font-display text-[clamp(36px,5vw,60px)] font-light leading-[1.05] tracking-[.03em] text-cream uppercase">
+              Наш офис
+            </h2>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-[11px] tracking-[.2em] text-muted-2 uppercase">Адрес</span>
+              <span className="text-[18px] leading-[1.5] text-cream">г. Бишкек, бул. Эркиндик, 35, 3 этаж</span>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-[11px] tracking-[.2em] text-muted-2 uppercase">Телефон</span>
+              <a href={PHONE_HREF} className="font-display text-[30px] text-gold">
+                {PHONE}
+              </a>
+            </div>
+            <div className="flex flex-col gap-1.5">
+              <span className="text-[11px] tracking-[.2em] text-muted-2 uppercase">Часы работы</span>
+              <span className="text-base text-cream">Пн–Сб 9:00–19:00, Вс — по записи</span>
+            </div>
+            <a
+              href={WHATSAPP}
+              className="flex h-12 w-fit items-center rounded bg-gold px-7 text-[12px] font-medium tracking-[.14em] text-ink uppercase no-underline transition-colors hover:bg-gold-light"
+            >
+              Написать нам
+            </a>
+          </Reveal>
+        </div>
+      </section>
+    </>
   );
 }

@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ink: #000a0d;
+  --color-panel: #0c1b20;
+  --color-panel-2: #10232a;
+  --color-panel-3: #122a31;
+  --color-cream: #f0eae3;
+  --color-gold: #bf9e77;
+  --color-gold-light: #cdb08d;
+  --color-muted: #a9a39c;
+  --color-muted-2: #8a9294;
+  --color-muted-3: #6f7a7c;
+  --color-muted-4: #5a5650;
+  --color-muted-5: #7d8587;
+  --color-online: #4cc38a;
+
+  --font-display: "Cormorant Garamond", serif;
+  --font-sans: "Jost", sans-serif;
+  --font-script: "Marck Script", cursive;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  html,
+  body {
+    margin: 0;
+    background: var(--color-ink);
+    color: var(--color-cream);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  * {
+    box-sizing: border-box;
+  }
+
+  a {
+    color: var(--color-gold);
+    text-decoration: none;
+  }
+  ::placeholder {
+    color: var(--color-muted-5);
+  }
+
+  select option {
+    background: var(--color-panel);
+    color: var(--color-cream);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+  .reveal.reveal-in {
+    opacity: 1;
+    transform: none;
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 26s linear infinite;
+  }
+
+  .animate-map-pulse {
+    animation: map-pulse 2200ms ease-out infinite;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes map-pulse {
+  0% {
+    opacity: 0.9;
+    transform: rotate(45deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(45deg) scale(1.9);
+  }
 }
