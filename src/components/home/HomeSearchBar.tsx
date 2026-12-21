@@ -63,13 +63,6 @@ export default function HomeSearchBar() {
             </select>
             <span className="pointer-events-none absolute right-1 bottom-[18px] h-[7px] w-[7px] rotate-45 border-r border-b border-gold" />
           </label>
-          <label className="flex flex-1 flex-col gap-1" style={{ flexBasis: 150 }}>
-            <span className="text-[11px] tracking-[.16em] text-muted-2 uppercase">Бюджет, $</span>
-            <input
-              placeholder="до 300 000"
-              className="w-full border-0 border-b border-cream/20 bg-transparent py-2.5 text-[15px] text-cream outline-none"
-            />
-          </label>
           <Link
             href="/catalog"
             className="flex h-12 flex-none items-center justify-center rounded bg-gold px-10 text-[12px] font-medium tracking-[.16em] text-ink uppercase no-underline transition-colors hover:bg-gold-light"

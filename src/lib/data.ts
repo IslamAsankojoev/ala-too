@@ -1,3 +1,5 @@
+import { SHOW } from "./visibility";
+
 export interface CatalogObject {
   id: number;
   type: string;
@@ -7,7 +9,6 @@ export interface CatalogObject {
   beds: number;
   floor?: string;
   land?: string;
-  price: number;
   rent?: boolean;
   img: string;
   ph: string;
@@ -25,7 +26,6 @@ export const CATALOG: CatalogObject[] = [
     area: 82,
     beds: 1,
     floor: "16/18 этаж",
-    price: 165000,
     img: "/images/catalog/1.jpg",
     ph: "Интерьер · LOT_1",
     badge: "Новое",
@@ -38,7 +38,6 @@ export const CATALOG: CatalogObject[] = [
     area: 172,
     beds: 3,
     floor: "16/20 этаж",
-    price: 320000,
     img: "/images/catalog/2.jpg",
     ph: "Гостиная · LOT_2",
   },
@@ -50,7 +49,6 @@ export const CATALOG: CatalogObject[] = [
     area: 187,
     beds: 4,
     floor: "21/21 этаж",
-    price: 420000,
     img: "/images/catalog/3.jpg",
     ph: "Интерьер · LOT_3",
     badge: "Старт продаж",
@@ -63,7 +61,6 @@ export const CATALOG: CatalogObject[] = [
     area: 69,
     beds: 2,
     floor: "9/12 этаж",
-    price: 112000,
     img: "/images/catalog/4.jpg",
     ph: "Гостиная · LOT_4",
   },
@@ -75,7 +72,6 @@ export const CATALOG: CatalogObject[] = [
     area: 137,
     beds: 3,
     floor: "7/10 этаж",
-    price: 275000,
     img: "/images/catalog/5.jpg",
     ph: "Кухня-гостиная · LOT_5",
   },
@@ -87,7 +83,6 @@ export const CATALOG: CatalogObject[] = [
     area: 214,
     beds: 4,
     land: "участок 10 соток",
-    price: 380000,
     img: "/images/catalog/6.jpg",
     ph: "Интерьер дома · HOUSE_1",
   },
@@ -99,7 +94,6 @@ export const CATALOG: CatalogObject[] = [
     area: 403,
     beds: 4,
     land: "участок 24 сотки",
-    price: 650000,
     img: "/images/catalog/7.jpg",
     ph: "Каминный зал · HOUSE_2",
   },
@@ -111,7 +105,6 @@ export const CATALOG: CatalogObject[] = [
     area: 84,
     beds: 1,
     floor: "20 этаж",
-    price: 1300,
     rent: true,
     img: "/images/catalog/8.jpg",
     ph: "Гостиная · LOT_6",
@@ -194,11 +187,9 @@ export interface BentoItem {
   title: string;
   district: string;
   meta: string;
-  price: string;
   img: string;
   ph: string;
   fs: string;
-  arch?: boolean;
 }
 
 export const BENTO: BentoItem[] = [
@@ -209,7 +200,6 @@ export const BENTO: BentoItem[] = [
     title: "Стильная видовая квартира в клубном доме",
     district: "Золотой квадрат",
     meta: "82 м² · 1 спальня · 16/18 этаж",
-    price: "$165 000",
     img: "/images/catalog/1.jpg",
     ph: "Интерьер · LOT_1",
     fs: "clamp(28px,3vw,40px)",
@@ -221,11 +211,9 @@ export const BENTO: BentoItem[] = [
     title: "Пентхаус без отделки с панорамными окнами",
     district: "Джал",
     meta: "187 м² · 21/21 этаж",
-    price: "$420 000",
     img: "/images/catalog/3.jpg",
     ph: "Интерьер · LOT_3",
     fs: "30px",
-    arch: true,
   },
   {
     area: "b",
@@ -234,7 +222,6 @@ export const BENTO: BentoItem[] = [
     title: "Просторная квартира с видом на горы",
     district: "Восток-5",
     meta: "172 м² · 3 спальни",
-    price: "$320 000",
     img: "/images/catalog/2.jpg",
     ph: "Гостиная · LOT_2",
     fs: "26px",
@@ -246,7 +233,6 @@ export const BENTO: BentoItem[] = [
     title: "Коттедж в европейском стиле у предгорий",
     district: "Кой-Таш",
     meta: "214 м² · 10 соток",
-    price: "$380 000",
     img: "/images/catalog/6.jpg",
     ph: "Интерьер дома · HOUSE_1",
     fs: "26px",
@@ -258,7 +244,6 @@ export const BENTO: BentoItem[] = [
     title: "Светлая квартира с готовым ремонтом",
     district: "Асанбай",
     meta: "69 м² · 2 спальни",
-    price: "$112 000",
     img: "/images/catalog/4.jpg",
     ph: "Гостиная · LOT_4",
     fs: "26px",
@@ -270,7 +255,6 @@ export const BENTO: BentoItem[] = [
     title: "Апартаменты с панорамными окнами",
     district: "Южная магистраль",
     meta: "84 м² · 20 этаж",
-    price: "$1 300/мес",
     img: "/images/catalog/8.jpg",
     ph: "Гостиная · LOT_6",
     fs: "26px",
@@ -281,7 +265,8 @@ export const STATS = [
   { n: "8", l: "лет на рынке" },
   { n: "1 200+", l: "сделок" },
   { n: "25", l: "экспертов" },
-  { n: "500+", l: "объектов в базе" },
+  // Скрыто вместе с каталогом (SHOW.catalog): сейчас объекты — это 6 ЖК.
+  ...(SHOW.catalog ? [{ n: "500+", l: "объектов в базе" }] : []),
 ];
 
 export const WHY = [
@@ -401,8 +386,8 @@ export const OFFICE_SLIDES = [
 ];
 
 export const NAV_LINKS = [
-  { t: "Объекты", h: "/catalog", k: "catalog" },
-  { t: "Собственникам", h: "/owners", k: "owners" },
+  { t: "Объекты", h: "/#objects", k: "catalog" },
+  ...(SHOW.owners ? [{ t: "Собственникам", h: "/owners", k: "owners" }] : []),
   { t: "О компании", h: "/about", k: "about" },
   { t: "Контакты", h: "/contacts", k: "contacts" },
 ];

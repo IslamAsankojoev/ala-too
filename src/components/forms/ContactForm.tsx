@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { z } from "zod";
+import SendError from "./SendError";
 import { ERROR_CLASS, FIELD_CLASS, SUBMIT_CLASS, nameSchema, phoneSchema } from "./shared";
 
 const schema = z.object({
@@ -15,14 +16,14 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 export default function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const { status, submit } = useLeadSubmit("Контакты");
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <div className="flex flex-col gap-3 rounded-lg bg-panel p-12">
         <span className="font-script text-[40px] text-gold">Спасибо!</span>
@@ -33,7 +34,7 @@ export default function ContactForm() {
 
   return (
     <form
-      onSubmit={handleSubmit(() => setSent(true))}
+      onSubmit={handleSubmit(submit)}
       className="flex flex-col gap-[22px] rounded-lg bg-panel p-7 md:p-12"
     >
       <div>
@@ -51,6 +52,7 @@ export default function ContactForm() {
       <button type="submit" disabled={isSubmitting} className={`${SUBMIT_CLASS} self-start`}>
         Отправить
       </button>
+      {status === "error" && <SendError />}
       <span className="text-xs leading-[1.5] text-muted-2">
         Нажимая кнопку, вы соглашаетесь на обработку персональных данных
       </span>

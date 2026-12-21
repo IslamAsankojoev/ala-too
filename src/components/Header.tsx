@@ -167,6 +167,8 @@ export default function Header() {
                 <Link
                   key={n.k}
                   href={n.h}
+                  // «Объекты» ведёт на /#objects: на главной путь не меняется, поэтому закрываем меню сами.
+                  onClick={() => setOpen(false)}
                   className="font-display text-[38px] font-light tracking-[.03em] uppercase no-underline"
                   style={{ color: n.k === active ? "#BF9E77" : "#F0EAE3" }}
                 >

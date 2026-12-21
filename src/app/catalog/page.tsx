@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import CatalogBrowser from "@/components/catalog/CatalogBrowser";
 import CatalogRequestForm from "@/components/forms/CatalogRequestForm";
+import { SHOW } from "@/lib/visibility";
 
 export const metadata: Metadata = {
   title: "Каталог недвижимости — Ala-Too Realty",
 };
 
 export default function CatalogPage() {
+  if (!SHOW.catalog) notFound();
   return (
     <>
       <CatalogBrowser />

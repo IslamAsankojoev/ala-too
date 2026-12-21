@@ -1,9 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
 import { CatalogObject, INFRA_2, SPECS_2, WHATSAPP, similarTo } from "@/lib/data";
-import { Currency, formatMoney, formatPerM2 } from "@/lib/currency";
 import { useViewportWidth } from "@/hooks/useViewportWidth";
 import FallbackImage from "../FallbackImage";
 import MapBlock from "../MapBlock";
@@ -11,7 +9,6 @@ import ObjectCard from "../ObjectCard";
 import { WhatsAppIcon } from "../icons";
 
 export default function ObjectView({ o }: { o: CatalogObject }) {
-  const [cur, setCur] = useState<Currency>("usd");
   const w = useViewportWidth();
   const mobile = w < 760;
 
@@ -150,30 +147,7 @@ export default function ObjectView({ o }: { o: CatalogObject }) {
             className="sticky top-[97px] flex flex-1 flex-col gap-5.5 rounded-lg border border-cream/8 bg-panel p-7"
             style={{ flexBasis: 340, maxWidth: w < 1000 ? "100%" : 380 }}
           >
-            <div className="flex items-center justify-between">
-              <span className="text-[11px] tracking-[.2em] text-muted uppercase">Стоимость</span>
-              <div className="flex overflow-hidden rounded border border-gold/45">
-                {(["usd", "som"] as const).map((c) => (
-                  <button
-                    key={c}
-                    onClick={() => setCur(c)}
-                    className="h-[30px] cursor-pointer border-none px-3 text-xs"
-                    style={{ background: cur === c ? "#BF9E77" : "transparent", color: cur === c ? "#000A0D" : "#BF9E77" }}
-                  >
-                    {c === "usd" ? "$" : "сом"}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <div className="flex flex-col gap-1">
-              <span className="font-display text-[44px] leading-none text-cream">
-                {formatMoney(o.price, cur, o.rent ? "/мес" : "")}
-              </span>
-              <span className="text-[13px] text-muted">
-                {formatPerM2(o.price, o.area, cur, o.rent ? " в месяц" : "")} · курс 87,5 сом/$
-              </span>
-            </div>
-            <div className="flex items-center gap-3.5 border-t border-b border-cream/8 py-4">
+            <div className="flex items-center gap-3.5 border-b border-cream/8 pb-4">
               <div className="relative h-[60px] w-[60px] flex-shrink-0 overflow-hidden rounded-full border border-gold/50 bg-ink">
                 <FallbackImage
                   src="/images/team/team.webp"
@@ -218,7 +192,7 @@ export default function ObjectView({ o }: { o: CatalogObject }) {
           </div>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,330px),1fr))] gap-6">
             {similar.map((s) => (
-              <ObjectCard key={s.id} o={s} cur={cur} />
+              <ObjectCard key={s.id} o={s} />
             ))}
           </div>
         </div>

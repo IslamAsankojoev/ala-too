@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { z } from "zod";
+import SendError from "./SendError";
 import { ERROR_CLASS, FIELD_CLASS, SUBMIT_CLASS, nameSchema, phoneSchema } from "./shared";
 
 const schema = z.object({
@@ -15,14 +16,14 @@ const schema = z.object({
 type FormValues = z.infer<typeof schema>;
 
 export default function CatalogRequestForm() {
-  const [sent, setSent] = useState(false);
+  const { status, submit } = useLeadSubmit("Каталог: подборка");
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <div className="flex flex-col gap-3">
         <span className="font-script text-4xl text-gold">Спасибо!</span>
@@ -33,7 +34,7 @@ export default function CatalogRequestForm() {
 
   return (
     <form
-      onSubmit={handleSubmit(() => setSent(true))}
+      onSubmit={handleSubmit(submit)}
       className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-[22px]"
     >
       <div>
@@ -56,6 +57,7 @@ export default function CatalogRequestForm() {
         <button type="submit" disabled={isSubmitting} className={SUBMIT_CLASS}>
           Получить подборку
         </button>
+        {status === "error" && <SendError />}
         <span className="flex-1 min-w-[220px] text-xs leading-[1.5] text-muted-2">
           Нажимая кнопку, вы соглашаетесь на обработку персональных данных
         </span>

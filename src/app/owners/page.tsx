@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Parallax from "@/components/Parallax";
 import Reveal from "@/components/Reveal";
 import FallbackImage from "@/components/FallbackImage";
 import OwnersEstimateForm from "@/components/forms/OwnersEstimateForm";
 import { OWNER_STEPS, SERVICES, WHATSAPP } from "@/lib/data";
+import { SHOW } from "@/lib/visibility";
 
 export const metadata: Metadata = {
   title: "Собственникам — Ala-Too Realty",
 };
 
 export default function OwnersPage() {
+  if (!SHOW.owners) notFound();
   return (
     <>
       <section className="relative min-h-[max(640px,92vh)] overflow-hidden bg-panel">

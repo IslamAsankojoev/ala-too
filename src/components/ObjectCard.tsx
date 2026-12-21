@@ -1,21 +1,13 @@
 import Link from "next/link";
 import { CatalogObject } from "@/lib/data";
-import { formatMoney, formatPerM2, Currency } from "@/lib/currency";
 import FallbackImage from "./FallbackImage";
 import { WhatsAppIcon } from "./icons";
 import { WHATSAPP } from "@/lib/data";
 
-interface ObjectCardProps {
-  o: CatalogObject;
-  cur: Currency;
-}
-
-export default function ObjectCard({ o, cur }: ObjectCardProps) {
+export default function ObjectCard({ o }: { o: CatalogObject }) {
   const badge = o.badge || (o.rent ? "Аренда" : "Продажа");
   const bw = o.beds === 1 ? "спальня" : "спальни";
   const meta = [`${o.area} м²`, `${o.beds} ${bw}`, o.land || o.floor].filter(Boolean).join(" · ");
-  const price = formatMoney(o.price, cur, o.rent ? "/мес" : "");
-  const ppm = formatPerM2(o.price, o.area, cur, o.rent ? " в месяц" : "");
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-lg bg-panel font-sans">
@@ -42,11 +34,7 @@ export default function ObjectCard({ o, cur }: ObjectCardProps) {
         </Link>
         <span className="text-sm text-cream">{o.district}</span>
         <span className="text-[13px] text-muted">{meta}</span>
-        <div className="mt-auto flex flex-col gap-0.5 border-t border-cream/8 pt-4">
-          <span className="font-display text-[30px] leading-[1.1] text-cream">{price}</span>
-          <span className="text-xs text-muted-2">{ppm}</span>
-        </div>
-        <div className="mt-2 flex gap-2">
+        <div className="mt-auto flex gap-2 border-t border-cream/8 pt-4">
           <Link
             href={`/catalog/${o.id}`}
             className="flex h-11 flex-1 items-center justify-center rounded bg-gold text-[12px] font-medium tracking-[.14em] text-ink uppercase no-underline transition-colors hover:bg-gold-light"

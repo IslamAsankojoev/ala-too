@@ -30,7 +30,7 @@ export default function BentoGrid() {
           key={o.area}
           href="/catalog"
           className="relative block overflow-hidden no-underline bg-panel"
-          style={{ gridArea: o.area, borderRadius: o.arch ? "240px 240px 8px 8px" : 8 }}
+          style={{ gridArea: o.area, borderRadius: 8 }}
         >
           <span
             className="absolute inset-0 flex items-center justify-center font-mono text-[11px] tracking-[.08em] text-muted-3 uppercase"
@@ -58,11 +58,8 @@ export default function BentoGrid() {
             >
               {o.title}
             </span>
-            <span className="mt-1 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1.5">
-              <span className="text-[13px] text-cream">
-                {o.district} · {o.meta}
-              </span>
-              <span className="font-display text-[26px] text-cream">{o.price}</span>
+            <span className="mt-1 text-[13px] text-cream">
+              {o.district} · {o.meta}
             </span>
           </span>
         </RevealLink>

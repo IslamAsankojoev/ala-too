@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { z } from "zod";
+import SendError from "./SendError";
 import { ERROR_CLASS, FIELD_CLASS, SELECT_CLASS, SUBMIT_CLASS, phoneSchema } from "./shared";
 
 const schema = z.object({
@@ -18,14 +19,14 @@ type FormValues = z.infer<typeof schema>;
 const TYPES = ["Тип: квартира", "Дом", "Таунхаус", "Участок", "Коммерческая"];
 
 export default function OwnersEstimateForm() {
-  const [sent, setSent] = useState(false);
+  const { status, submit } = useLeadSubmit("Собственникам: оценка");
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
-  if (sent) {
+  if (status === "sent") {
     return (
       <div className="flex flex-col gap-3">
         <span className="font-script text-4xl text-gold">Спасибо!</span>
@@ -36,7 +37,7 @@ export default function OwnersEstimateForm() {
 
   return (
     <form
-      onSubmit={handleSubmit(() => setSent(true))}
+      onSubmit={handleSubmit(submit)}
       className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,180px),1fr))] gap-[22px]"
     >
       <label className="relative block">
@@ -64,6 +65,7 @@ export default function OwnersEstimateForm() {
       <button type="submit" disabled={isSubmitting} className={`${SUBMIT_CLASS} justify-self-start`}>
         Получить оценку
       </button>
+      {status === "error" && <SendError />}
       <span className="col-[1/-1] text-xs leading-[1.5] text-muted-2">
         Нажимая кнопку, вы соглашаетесь на обработку персональных данных
       </span>

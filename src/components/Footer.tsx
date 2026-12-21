@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { INSTAGRAM, PHONE_HREF, TELEGRAM, WHATSAPP } from "@/lib/data";
+import { OBJECTS } from "@/lib/objects";
+import { SHOW } from "@/lib/visibility";
 
 const WAVE_D1 =
   "M0 150 L90 122 L150 132 L230 84 L280 104 L360 46 L410 76 L470 58 L520 88 L600 24 L660 64 L720 44 L790 92 L850 56 L910 74 L980 30 L1050 78 L1110 60 L1180 102 L1250 86 L1320 118 L1440 108";
@@ -22,16 +24,23 @@ export default function Footer() {
 
         <div className="flex flex-col gap-3">
           <span className="mb-1.5 text-[11px] tracking-[.2em] text-gold uppercase">Объекты</span>
-          <Link href="/catalog" className="text-sm text-cream no-underline">Квартиры в новостройках</Link>
-          <Link href="/catalog" className="text-sm text-cream no-underline">Вторичное жильё</Link>
-          <Link href="/catalog" className="text-sm text-cream no-underline">Аренда квартир</Link>
-          <Link href="/catalog" className="text-sm text-cream no-underline">Дома и участки</Link>
-          <Link href="/catalog" className="text-sm text-cream no-underline">Коммерческая</Link>
+          {OBJECTS.map((o) => (
+            <Link key={o.slug} href="/#objects" className="text-sm text-cream no-underline">{o.name}</Link>
+          ))}
+          {SHOW.catalog && (
+            <>
+              <Link href="/catalog" className="text-sm text-cream no-underline">Квартиры в новостройках</Link>
+              <Link href="/catalog" className="text-sm text-cream no-underline">Вторичное жильё</Link>
+              <Link href="/catalog" className="text-sm text-cream no-underline">Аренда квартир</Link>
+              <Link href="/catalog" className="text-sm text-cream no-underline">Дома и участки</Link>
+              <Link href="/catalog" className="text-sm text-cream no-underline">Коммерческая</Link>
+            </>
+          )}
         </div>
 
         <div className="flex flex-col gap-3">
           <span className="mb-1.5 text-[11px] tracking-[.2em] text-gold uppercase">Компания</span>
-          <Link href="/owners" className="text-sm text-cream no-underline">Собственникам</Link>
+          {SHOW.owners && <Link href="/owners" className="text-sm text-cream no-underline">Собственникам</Link>}
           <Link href="/about" className="text-sm text-cream no-underline">О компании</Link>
           <Link href="/about" className="text-sm text-cream no-underline">Команда</Link>
           <Link href="/contacts" className="text-sm text-cream no-underline">Контакты</Link>

@@ -46,6 +46,12 @@
     background: var(--color-panel);
     color: var(--color-cream);
   }
+
+  /* Окно заявки открыто — страница под ним не скроллится и не прыгает. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+    scrollbar-gutter: stable;
+  }
 }
 
 @layer components {

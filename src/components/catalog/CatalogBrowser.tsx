@@ -3,11 +3,10 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { CATALOG } from "@/lib/data";
-import { Currency } from "@/lib/currency";
 import ObjectCard from "../ObjectCard";
 
 type Mode = "all" | "buy" | "rent";
-type Sort = "new" | "asc" | "desc" | "area";
+type Sort = "new" | "area";
 
 const MODES: { k: Mode; t: string }[] = [
   { k: "all", t: "Все" },
@@ -32,14 +31,11 @@ export default function CatalogBrowser() {
   const [mode, setMode] = useState<Mode>("all");
   const [type, setType] = useState("");
   const [sort, setSort] = useState<Sort>("new");
-  const [cur, setCur] = useState<Currency>("usd");
 
   const list = useMemo(() => {
     let result = CATALOG.filter(
       (o) => (mode === "all" || (mode === "rent") === !!o.rent) && (!type || o.type === type)
     );
-    if (sort === "asc") result = [...result].sort((a, b) => a.price - b.price);
-    if (sort === "desc") result = [...result].sort((a, b) => b.price - a.price);
     if (sort === "area") result = [...result].sort((a, b) => b.area - a.area);
     return result;
   }, [mode, type, sort]);
@@ -127,14 +123,6 @@ export default function CatalogBrowser() {
             </div>
           </div>
 
-          <div className="flex flex-1 flex-col gap-0.5" style={{ flexBasis: 170 }}>
-            <span className="text-[10px] tracking-[.16em] text-muted-2 uppercase">Цена, {cur === "usd" ? "$" : "сом"}</span>
-            <div className="flex gap-2">
-              <input placeholder="от" className="w-1/2 border-0 border-b border-cream/20 bg-transparent py-2 text-sm text-cream outline-none" />
-              <input placeholder="до" className="w-1/2 border-0 border-b border-cream/20 bg-transparent py-2 text-sm text-cream outline-none" />
-            </div>
-          </div>
-
           <label className="relative flex flex-1 flex-col gap-0.5" style={{ flexBasis: 150 }}>
             <span className="text-[10px] tracking-[.16em] text-muted-2 uppercase">Сортировка</span>
             <select
@@ -143,25 +131,10 @@ export default function CatalogBrowser() {
               className="appearance-none border-0 border-b border-cream/20 bg-transparent py-2 pr-4.5 text-sm text-cream outline-none"
             >
               <option value="new">Сначала новые</option>
-              <option value="asc">Сначала дешевле</option>
-              <option value="desc">Сначала дороже</option>
               <option value="area">По площади</option>
             </select>
             <span className="pointer-events-none absolute right-[3px] bottom-[15px] h-1.5 w-1.5 rotate-45 border-r border-b border-gold" />
           </label>
-
-          <div className="flex items-self-center overflow-hidden rounded border border-gold/45">
-            {(["usd", "som"] as const).map((c) => (
-              <button
-                key={c}
-                onClick={() => setCur(c)}
-                className="h-9 cursor-pointer border-none px-3.5 text-xs tracking-[.1em]"
-                style={{ background: cur === c ? "#BF9E77" : "transparent", color: cur === c ? "#000A0D" : "#BF9E77" }}
-              >
-                {c === "usd" ? "$" : "сом"}
-              </button>
-            ))}
-          </div>
         </div>
       </section>
 
@@ -169,7 +142,7 @@ export default function CatalogBrowser() {
         <div className="mx-auto max-w-[1200px] px-6">
           <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,330px),1fr))] gap-x-6 gap-y-7">
             {list.map((o) => (
-              <ObjectCard key={o.id} o={o} cur={cur} />
+              <ObjectCard key={o.id} o={o} />
             ))}
           </div>
 
