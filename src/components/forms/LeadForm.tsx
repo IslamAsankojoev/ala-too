@@ -8,6 +8,7 @@ import { OBJECTS, objectName } from "@/lib/objects";
 import { SHOW } from "@/lib/visibility";
 import SendError from "./SendError";
 import { ERROR_CLASS, FIELD_CLASS, SELECT_CLASS, SUBMIT_CLASS, nameSchema, phoneSchema } from "./shared";
+import { Honeypot } from "./Honeypot";
 
 const schema = z.object({
   name: nameSchema,
@@ -69,7 +70,7 @@ export default function LeadForm({ source, object = "", onClose }: Props) {
   return (
     <form
       noValidate
-      onSubmit={handleSubmit((v) => submit({ ...v, object: objectName(v.object) }))}
+      onSubmit={handleSubmit((v, e) => submit({ ...v, object: objectName(v.object) }, e))}
       className="flex flex-col gap-[22px]"
     >
       <div>
@@ -136,6 +137,7 @@ export default function LeadForm({ source, object = "", onClose }: Props) {
           Политикой конфиденциальности
         </a>
       </span>
+      <Honeypot />
     </form>
   );
 }

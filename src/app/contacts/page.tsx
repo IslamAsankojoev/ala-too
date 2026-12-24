@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MapBlock from "@/components/MapBlock";
 import ContactForm from "@/components/forms/ContactForm";
-import { INSTAGRAM, TELEGRAM, WHATSAPP } from "@/lib/data";
-import { InstagramIcon, TelegramIcon, WhatsAppIcon } from "@/components/icons";
+import { ADDRESS, INSTAGRAM, PHONE, PHONE_HREF, WHATSAPP } from "@/lib/data";
+import { InstagramIcon, WhatsAppIcon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Контакты — Ala-Too Realty",
@@ -29,19 +29,17 @@ export default function ContactsPage() {
         <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,250px),1fr))] gap-px overflow-hidden rounded-lg border border-cream/8 bg-cream/8 px-6">
           <div className="flex flex-col gap-2.5 bg-ink p-8">
             <span className="text-[11px] tracking-[.2em] text-muted-2 uppercase">Адрес</span>
-            <span className="text-[18px] leading-[1.5] text-cream">г. Бишкек, бул. Эркиндик, 35, 3 этаж</span>
+            <span className="text-[18px] leading-[1.5] text-cream">{ADDRESS}</span>
           </div>
           <div className="flex flex-col gap-2.5 bg-ink p-8">
-            <span className="text-[11px] tracking-[.2em] text-muted-2 uppercase">Телефоны</span>
-            <a href="tel:+996555123456" className="font-display text-2xl text-gold">+996 555 123 456</a>
-            <span className="-mt-1.5 text-xs text-muted">WhatsApp</span>
-            <a href="tel:+996700123456" className="font-display text-2xl text-gold">+996 700 123 456</a>
+            <span className="text-[11px] tracking-[.2em] text-muted-2 uppercase">Телефон и WhatsApp</span>
+            <a href={PHONE_HREF} className="font-display text-2xl text-gold">{PHONE}</a>
+            <a href={WHATSAPP} className="-mt-1.5 text-xs text-muted">Написать в WhatsApp</a>
           </div>
           <div className="flex flex-col gap-2.5 bg-ink p-8">
             <span className="text-[11px] tracking-[.2em] text-muted-2 uppercase">Почта и соцсети</span>
             <a href="mailto:info@alatoo-realty.kg" className="text-[18px] text-cream">info@alatoo-realty.kg</a>
-            <a href={INSTAGRAM} className="text-[15px] text-muted">Instagram @ala_too_realty</a>
-            <a href={TELEGRAM} className="text-[15px] text-muted">Telegram @alatoo_realty</a>
+            <a href={INSTAGRAM} className="text-[15px] text-muted">Instagram @alatoo_broker_club</a>
           </div>
           <div className="flex flex-col gap-2.5 bg-ink p-8">
             <span className="text-[11px] tracking-[.2em] text-muted-2 uppercase">Часы работы</span>
@@ -78,12 +76,6 @@ export default function ContactsPage() {
                 className="flex h-12 items-center gap-2.5 rounded bg-gold px-[22px] text-[12px] font-medium tracking-[.14em] text-ink uppercase no-underline transition-colors hover:bg-gold-light"
               >
                 <WhatsAppIcon /> WhatsApp
-              </a>
-              <a
-                href={TELEGRAM}
-                className="flex h-12 items-center gap-2.5 rounded bg-cream px-[22px] text-[12px] font-medium tracking-[.14em] text-ink uppercase no-underline transition-colors hover:bg-white"
-              >
-                <TelegramIcon /> Telegram
               </a>
               <a
                 href={INSTAGRAM}

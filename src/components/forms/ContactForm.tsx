@@ -6,6 +6,7 @@ import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { z } from "zod";
 import SendError from "./SendError";
 import { ERROR_CLASS, FIELD_CLASS, SUBMIT_CLASS, nameSchema, phoneSchema } from "./shared";
+import { Honeypot } from "./Honeypot";
 
 const schema = z.object({
   name: nameSchema,
@@ -56,6 +57,7 @@ export default function ContactForm() {
       <span className="text-xs leading-[1.5] text-muted-2">
         Нажимая кнопку, вы соглашаетесь на обработку персональных данных
       </span>
+      <Honeypot />
     </form>
   );
 }

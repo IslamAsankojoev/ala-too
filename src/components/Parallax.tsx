@@ -3,11 +3,10 @@
 import { useEffect, useRef } from "react";
 import FallbackImage from "./FallbackImage";
 
-interface ParallaxProps {
+interface ParallaxProps
+  extends Omit<React.ImgHTMLAttributes<HTMLImageElement>, "src" | "alt"> {
   src: string;
   alt: string;
-  className?: string;
-  style?: React.CSSProperties;
   factor?: number;
   baseScale?: number;
   maxScroll?: number;
@@ -22,6 +21,7 @@ export default function Parallax({
   factor = 0.3,
   baseScale = 1.08,
   maxScroll = 1200,
+  ...imgProps
 }: ParallaxProps) {
   const ref = useRef<HTMLImageElement>(null);
 
@@ -38,6 +38,7 @@ export default function Parallax({
 
   return (
     <FallbackImage
+      {...imgProps}
       ref={ref}
       src={src}
       alt={alt}

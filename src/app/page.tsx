@@ -11,7 +11,7 @@ import HomeSearchBar from "@/components/home/HomeSearchBar";
 import BentoGrid from "@/components/home/BentoGrid";
 import ObjectsStrip from "@/components/home/ObjectsStrip";
 import { SHOW } from "@/lib/visibility";
-import { CATEGORIES, HOME_OWNERS, PHONE, PHONE_HREF, STATS, WHATSAPP, WHY } from "@/lib/data";
+import { ADDRESS, CATEGORIES, HOME_OWNERS, PHONE, PHONE_HREF, STATS, WHATSAPP, WHY } from "@/lib/data";
 import FallbackImage from "@/components/FallbackImage";
 
 export const metadata: Metadata = {
@@ -30,7 +30,11 @@ export default function HomePage() {
             Фото команды агентства · TEAM_PHOTO
           </span>
           <Parallax
-            src="/images/team/hero.jpg"
+            src="/images/team/hero-1920.webp"
+            srcSet="/images/team/hero-1280.webp 1280w, /images/team/hero-1920.webp 1920w, /images/team/hero-2560.webp 2560w, /images/team/hero-3840.webp 3840w"
+            // Фото ~2,06:1 под object-cover и scale(1.08): на узком экране ширину задаёт высота hero.
+            sizes="max(100vw, 223vh, 1560px)"
+            fetchPriority="high"
             alt="Команда Ala-Too Realty"
             className="absolute inset-0 h-full w-full object-cover"
             style={{ objectPosition: "center 30%" }}
@@ -248,7 +252,7 @@ export default function HomePage() {
               <br />
               выбирают нас
             </h2>
-            <span className="font-script text-[30px] text-gold">спокойная сделка</span>
+            <span className="font-script text-[30px] text-gold">работаем только с профинансированными объектами</span>
           </Reveal>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-x-10 gap-y-12">
             {WHY.map((w) => (
@@ -294,7 +298,7 @@ export default function HomePage() {
             </h2>
             <div className="flex flex-col gap-1.5">
               <span className="text-[11px] tracking-[.2em] text-muted-2 uppercase">Адрес</span>
-              <span className="text-[18px] leading-[1.5] text-cream">г. Бишкек, бул. Эркиндик, 35, 3 этаж</span>
+              <span className="text-[18px] leading-[1.5] text-cream">{ADDRESS}</span>
             </div>
             <div className="flex flex-col gap-1.5">
               <span className="text-[11px] tracking-[.2em] text-muted-2 uppercase">Телефон</span>

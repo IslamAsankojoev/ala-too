@@ -58,15 +58,18 @@ export default function AboutPage() {
       <section className="pt-[clamp(80px,10vw,140px)]">
         <div className="mx-auto grid max-w-[1200px] grid-cols-[repeat(auto-fit,minmax(min(100%,360px),1fr))] items-center gap-x-20 gap-y-10 px-6">
           <Reveal className="flex items-baseline gap-4.5">
-            <span className="font-display text-[clamp(110px,14vw,200px)] font-light leading-[.8] text-gold">2018</span>
+            <span className="font-display text-[clamp(110px,14vw,200px)] font-light leading-[.8] text-gold">2026</span>
             <span className="font-script text-[28px] text-cream">начало</span>
           </Reveal>
-          <Reveal
-            as="p"
-            className="m-0 font-display text-[clamp(24px,2.4vw,32px)] font-light leading-[1.4] text-cream"
-          >
-            Ala-Too Realty основано в 2018 году. Сегодня это команда из 25 экспертов, которые знают каждый район
-            Бишкека и сопровождают сделку от первого показа до регистрации
+          <Reveal className="flex flex-col gap-6">
+            <p className="m-0 font-display text-[clamp(24px,2.4vw,32px)] font-light leading-[1.4] text-cream">
+              ALA TOO Broker Club основан совместно с международными инвесторами. Мы объединили специалистов с опытом
+              работы в Кыргызстане, Китае, ОАЭ и Казахстане
+            </p>
+            <p className="m-0 text-base leading-[1.6] text-muted">
+              Работаем с профинансированными объектами: помогаем сравнить условия, выбрать недвижимость под свой
+              бюджет и сопровождаем покупку.
+            </p>
           </Reveal>
         </div>
       </section>
@@ -79,8 +82,8 @@ export default function AboutPage() {
                 Портрет основателя · CEO_PHOTO
               </span>
               <FallbackImage
-                src="/images/team/founder.webp"
-                alt="Элдияр Азизбеков"
+                src="/images/team/ceo.webp"
+                alt="Таалайбек уулу Бек"
                 className="absolute inset-0 h-full w-full object-cover object-top"
               />
               <span
@@ -95,7 +98,7 @@ export default function AboutPage() {
                 чтобы это решение было спокойным и верным
               </p>
               <div className="flex flex-col gap-1.5">
-                <span className="font-script text-[34px] text-gold">Элдияр Азизбеков</span>
+                <span className="font-script text-[34px] text-gold">Таалайбек уулу Бек</span>
                 <span className="text-[13px] tracking-[.14em] text-muted uppercase">
                   Основатель и генеральный директор
                 </span>
@@ -105,7 +108,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="pt-[clamp(80px,10vw,140px)]">
+      {/*<section className="pt-[clamp(80px,10vw,140px)]">
         <div className="mx-auto max-w-[1200px] px-6">
           <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-5">
             <h2 className="m-0 font-display text-[clamp(36px,5vw,60px)] font-light leading-[1.05] tracking-[.03em] text-cream uppercase">
@@ -151,7 +154,7 @@ export default function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section>*/}
 
       <section className="pt-[clamp(80px,10vw,140px)]">
         <div className="mx-auto max-w-[1200px] px-6">

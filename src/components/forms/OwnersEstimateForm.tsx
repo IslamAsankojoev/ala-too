@@ -6,6 +6,7 @@ import { useLeadSubmit } from "@/hooks/useLeadSubmit";
 import { z } from "zod";
 import SendError from "./SendError";
 import { ERROR_CLASS, FIELD_CLASS, SELECT_CLASS, SUBMIT_CLASS, phoneSchema } from "./shared";
+import { Honeypot } from "./Honeypot";
 
 const schema = z.object({
   propertyType: z.string().optional(),
@@ -69,6 +70,7 @@ export default function OwnersEstimateForm() {
       <span className="col-[1/-1] text-xs leading-[1.5] text-muted-2">
         Нажимая кнопку, вы соглашаетесь на обработку персональных данных
       </span>
+      <Honeypot />
     </form>
   );
 }

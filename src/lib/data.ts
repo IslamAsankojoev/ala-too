@@ -262,9 +262,8 @@ export const BENTO: BentoItem[] = [
 ];
 
 export const STATS = [
-  { n: "8", l: "лет на рынке" },
-  { n: "1 200+", l: "сделок" },
-  { n: "25", l: "экспертов" },
+  { n: "100 000+ м²", l: "реализовано командой" },
+  { n: "4 страны", l: "международный опыт" },
   // Скрыто вместе с каталогом (SHOW.catalog): сейчас объекты — это 6 ЖК.
   ...(SHOW.catalog ? [{ n: "500+", l: "объектов в базе" }] : []),
 ];
@@ -282,13 +281,13 @@ export const WHY = [
   },
   {
     n: "03",
-    t: "Работаем с ипотекой и рассрочкой",
-    d: "Подбираем программу банка или застройщика и помогаем собрать документы.",
+    t: "Беспроцентная рассрочка напрямую с застройщиком",
+    d: "Подбираем объект индивидуально под запрос клиента, договор заключается напрямую с застройщиком.",
   },
   {
     n: "04",
     t: "База объектов, которых нет в открытом доступе",
-    d: "Часть квартир и домов продаётся только через агентство, без публикации на площадках.",
+    d: "С нами сделка безопаснее: у нас эксклюзивные контракты с застройщиками и условия, которых нет у рядовых агентств и компаний.",
   },
 ];
 
@@ -392,11 +391,16 @@ export const NAV_LINKS = [
   { t: "Контакты", h: "/contacts", k: "contacts" },
 ];
 
-export const PHONE = "+996 555 123 456";
-export const PHONE_HREF = "tel:+996555123456";
-export const WHATSAPP = "https://wa.me/996555123456";
+export const ADDRESS_STREET = "ул. Панфилова, 89";
+export const ADDRESS = `г. Бишкек, ${ADDRESS_STREET}`;
+// Офис на карте (координаты от владельца сайта): [долгота, широта].
+export const OFFICE_LNGLAT: [number, number] = [74.600061, 42.857602];
+export const OFFICE_ROUTE = "https://2gis.kg/bishkek/geo/74.600061,42.857602";
+export const PHONE = "+996 500 120 119";
+export const PHONE_HREF = "tel:+996500120119";
+export const WHATSAPP = "https://wa.me/996500120119";
 export const TELEGRAM = "https://t.me/alatoo_realty";
-export const INSTAGRAM = "https://instagram.com/ala_too_realty";
+export const INSTAGRAM = "https://www.instagram.com/alatoo_broker_club?bqrl=Y3oyd3RlcDM2eGo4&utm_source=qr";
 
 export const SPECS_2 = [
   ["Общая площадь", "172 м²"],

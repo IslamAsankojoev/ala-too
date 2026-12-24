@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { INSTAGRAM, NAV_LINKS, PHONE, PHONE_HREF, TELEGRAM, WHATSAPP } from "@/lib/data";
-import { InstagramIcon, PhoneIcon, TelegramIcon, WhatsAppIcon } from "./icons";
+import { INSTAGRAM, NAV_LINKS, PHONE, PHONE_HREF, WHATSAPP } from "@/lib/data";
+import { InstagramIcon, PhoneIcon, WhatsAppIcon } from "./icons";
 
 const OVERLAY_PATHS = ["/", "/owners", "/about"];
 const LANGS = ["RU", "KG", "EN"] as const;
@@ -96,7 +96,6 @@ export default function Header() {
                 <div className="flex gap-2">
                   {[
                     { href: WHATSAPP, title: "WhatsApp", Icon: WhatsAppIcon },
-                    { href: TELEGRAM, title: "Telegram", Icon: TelegramIcon },
                     { href: INSTAGRAM, title: "Instagram", Icon: InstagramIcon },
                   ].map(({ href, title, Icon }) => (
                     <a
@@ -188,9 +187,6 @@ export default function Header() {
             <div className="flex flex-wrap gap-2.5">
               <a href={WHATSAPP} className="rounded bg-gold px-[18px] py-[13px] font-sans text-[12px] tracking-[.14em] text-ink uppercase">
                 WhatsApp
-              </a>
-              <a href={TELEGRAM} className="rounded border border-gold/50 px-[18px] py-[13px] font-sans text-[12px] tracking-[.14em] text-gold uppercase">
-                Telegram
               </a>
               <a href={INSTAGRAM} className="rounded border border-gold/50 px-[18px] py-[13px] font-sans text-[12px] tracking-[.14em] text-gold uppercase">
                 Instagram

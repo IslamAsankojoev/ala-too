@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { INSTAGRAM, PHONE_HREF, TELEGRAM, WHATSAPP } from "@/lib/data";
+import { ADDRESS, INSTAGRAM, PHONE, PHONE_HREF, WHATSAPP } from "@/lib/data";
 import { OBJECTS } from "@/lib/objects";
 import { SHOW } from "@/lib/visibility";
 
@@ -18,7 +18,7 @@ export default function Footer() {
             <span className="mt-1.5 pl-[.2em] text-[10px] tracking-[.62em] text-gold">REALTY</span>
           </Link>
           <p className="m-0 max-w-[240px] text-sm leading-[1.6] text-muted">
-            Агентство недвижимости в Бишкеке и Чуйской области. С 2018 года.
+            Агентство недвижимости в Бишкеке и Чуйской области. С 2026 года.
           </p>
         </div>
 
@@ -48,13 +48,11 @@ export default function Footer() {
 
         <div className="flex flex-col gap-3">
           <span className="mb-1.5 text-[11px] tracking-[.2em] text-gold uppercase">Связаться</span>
-          <a href={PHONE_HREF} className="text-lg text-cream no-underline">+996 555 123 456</a>
-          <a href="tel:+996700123456" className="text-lg text-cream no-underline">+996 700 123 456</a>
+          <a href={PHONE_HREF} className="text-lg text-cream no-underline">{PHONE}</a>
           <a href="mailto:info@alatoo-realty.kg" className="text-sm text-muted no-underline">info@alatoo-realty.kg</a>
-          <span className="text-sm text-muted">г. Бишкек, бул. Эркиндик, 35, 3 этаж</span>
+          <span className="text-sm text-muted">{ADDRESS}</span>
           <div className="mt-1.5 flex gap-2">
             <a href={WHATSAPP} className="rounded border border-gold/45 px-3 py-[9px] text-[11px] tracking-[.12em] text-gold uppercase">WhatsApp</a>
-            <a href={TELEGRAM} className="rounded border border-gold/45 px-3 py-[9px] text-[11px] tracking-[.12em] text-gold uppercase">Telegram</a>
             <a href={INSTAGRAM} className="rounded border border-gold/45 px-3 py-[9px] text-[11px] tracking-[.12em] text-gold uppercase">Instagram</a>
           </div>
         </div>
